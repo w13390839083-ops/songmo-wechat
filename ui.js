@@ -28,11 +28,22 @@ const E=Songmo.esc, C=Songmo
 const uid=()=>globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random()
 const repo='https://github.com/w13390839083-ops/songmo-wechat'
 const install='hermes skills install w13390839083-ops/songmo-wechat/'
-const starter='# 冬至，山中有一盏灯\n\n![雪落终南，松间初日](mountain.jpg)\n\n冬至那天，山里四点多就暗了。走到最后一道弯，隔着几株松树，远远看见窗子里亮着一盏灯。\n\n我以为自己来得最早。推门进去，水已经开了。\n\n## 一壶水的工夫\n\n主人把两只杯子烫过，给我倒了茶。他没有问我一路上冷不冷，只把靠炉子的那把椅子往外拉了拉。\n\n> 风从门缝里进来，茶面上那点光，一圈一圈地晃。\n\n我把手放在杯子上。上山前还想着，见了面有好些事要说。这时候，竟一件也想不起来了。\n\n## 一天里，最慢的那几分钟\n\n山下的朋友发来一张照片，案板上排满了饺子。最边上一只有点歪。我一眼就认出来，那是他女儿包的。\n\n我回了他一张窗子的照片。隔了一会儿，他问，窗外那片白是雪，还是云？\n\n我站起身去看。玻璃上有一层薄薄的雾，用袖子擦开，才发现雪已经落到了窗台上。\n\n---\n\n下山时，我又回头看了一眼。灯还亮着，比来时小了许多。'
+const starter="# 为什么要闭黑关？\n\n![雪落终南，松间初日](mountain.jpg)\n\n等电梯的十几秒里，你有没有掏出过手机，划了两下，又放回口袋？\n\n没有消息要等，也没想好要看什么。手已经伸出去了。\n\n> 如果那一刻，手边什么都没有呢？\n\n## 静坐时，为什么还要关灯？\n\n在家静坐，最容易让人睁开眼睛的，或许是一句很轻的自问。\n\n“几点了？”\n\n瞥一眼墙上的钟，心里有了数，眼睛又闭上了。\n\n闭黑关，是在一间完全遮光的房间里，独自生活一段时间。照常吃饭、洗漱、睡觉。醒着的时候，可以静坐，也可以安静地歇一会儿。\n\n在这里，睁开眼睛，还是黑的。\n\n钟看不见了。想看钟的那份急切，倒是渐渐看清了。再听一听，心里还有下半句。\n\n**“我都坐了这么久，怎么还没静下来？”**\n\n原来，那个平日里催自己快一点的人，一路跟到了山里。连安静这件事，也催。\n\n## 门里一个人，门外有人\n\n第一次听说闭黑关，你也许会问：“万一我害怕了，谁能听见？”\n\n在终南山的关中栖心，床头和卫浴间都有呼叫铃。护关老师每天送餐时会问候你。门从里面就能打开，想提前出关，也可以随时告诉老师。\n\n知道自己可以离开，才谈得上选择留下。\n\n## 回到那十几秒\n\n下山以后，照旧有消息要回，有事情要忙，电梯也照旧要等。\n\n也许有一天，手伸进口袋，指尖碰到了手机。你忽然觉察到，自己只是有点儿着急。\n\n电梯还没来。手机留在了口袋里。\n\n那十几秒，终于是自己的了。\n\n---\n\n**终南山·关中栖心**\n\n在黑暗中，遇见真正的自己。\n\n[查看关中栖心的关房与护关安排](https://www.biheiguan.com.cn/space.html)"
+const previousStarter='# 冬至，山中有一盏灯\n\n![雪落终南，松间初日](mountain.jpg)\n\n冬至那天，山里四点多就暗了。走到最后一道弯，隔着几株松树，远远看见窗子里亮着一盏灯。\n\n我以为自己来得最早。推门进去，水已经开了。\n\n## 一壶水的工夫\n\n主人把两只杯子烫过，给我倒了茶。他没有问我一路上冷不冷，只把靠炉子的那把椅子往外拉了拉。\n\n> 风从门缝里进来，茶面上那点光，一圈一圈地晃。\n\n我把手放在杯子上。上山前还想着，见了面有好些事要说。这时候，竟一件也想不起来了。\n\n## 一天里，最慢的那几分钟\n\n山下的朋友发来一张照片，案板上排满了饺子。最边上一只有点歪。我一眼就认出来，那是他女儿包的。\n\n我回了他一张窗子的照片。隔了一会儿，他问，窗外那片白是雪，还是云？\n\n我站起身去看。玻璃上有一层薄薄的雾，用袖子擦开，才发现雪已经落到了窗台上。\n\n---\n\n下山时，我又回头看了一眼。灯还亮着，比来时小了许多。'
 function create(md=''){
  return {...C.fromMD(md),id:uid(),when:Date.now(),created:Date.now(),cover:'',versions:[]}
 }
-function seed(){return {...create(starter),author:'松墨编辑部',cover:'mountain.jpg'}}
+function seed(){return {...create(starter),author:'关中栖心',cover:'mountain.jpg'}}
+function matchesExample(d,text,author){
+ if(!d||d.author!==author)return false
+ const sample=C.fromMD(text)
+ return d.title===sample.title&&d.md===sample.md
+}
+function pristinePreviousExample(d){
+ return matchesExample(d,previousStarter,'松墨编辑部')&&d.cover==='mountain.jpg'&&
+  !d.versions?.length&&!Object.keys(d.images||{}).length&&
+  Object.keys(C.defaults).every(k=>d.style?.[k]===C.defaults[k])
+}
 const modal=$('#modal'),inside=$('#inside')
 function show(name,html,init){
  $('#dialogTitle').textContent=name;inside.innerHTML=html

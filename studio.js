@@ -39,7 +39,7 @@ function pin(){
   doc.versions=doc.versions.slice(0,18)
  }
 }
-function history(back){
+function moveHistory(back){
  const from=back?undo:redo
  if(!from.length)return
  ;(back?redo:undo).push(snapshot());Object.assign(doc,from.pop());recorded=0;renderAll();edited()
@@ -96,7 +96,10 @@ function preview(){
  const n=wordCount(doc.md)
  $('#stat').textContent=n+' 字　·　约 '+Math.max(1,Math.ceil(n/350))+' 分钟阅读'
  const last=reading.scrollTop
- $('#result').innerHTML='<div class="headline">'+E(doc.title||'未命名稿件')+'</div><div class="meta"><span>'+E(doc.author||'公众号名称')+'</span>'+E(date(doc.created))+'</div>'+C.body(doc,{dark,remote})
+ const byline=matchesExample(doc,starter,'关中栖心')?
+  '<a href="https://www.biheiguan.com.cn/index.html" target="_blank" rel="noopener noreferrer" title="访问关中栖心官网" style="color:inherit;text-decoration:none">关中栖心</a>':
+  E(doc.author||'公众号名称')
+ $('#result').innerHTML='<div class="headline">'+E(doc.title||'未命名稿件')+'</div><div class="meta"><span>'+byline+'</span>'+E(date(doc.created))+'</div>'+C.body(doc,{dark,remote})
  reading.scrollTop=last
  const issues=C.issues(doc)
  $('#number').textContent=issues.length||''
@@ -321,7 +324,7 @@ const commands={
  restore:i=>openDoc({...create(),...doc.versions[i],images:{...doc.images}}),
  mode:()=>{mode=!mode;editor();(mode?source:rich).focus()},
  focus:()=>{$('main').classList.toggle('focus');fit(title);if(mode)fit(source)},
- undo:()=>history(true),redo:()=>history(false),
+ undo:()=>moveHistory(true),redo:()=>moveHistory(false),
  block:()=>show('段落样式',row('prefix:p','正文')+row('prefix:h','小标题')+row('prefix:q','引用')+row('prefix:l','列表')),
  prefix:k=>{closeModal();prefix(({p:'',h:'## ',q:'> ',l:'- '})[k])},
  bold:()=>{if(!mode&&richText()){chooseRange(range());document.execCommand('bold');return}insert('**'+(richText()||'重点文字')+'**')},
@@ -394,7 +397,7 @@ function init(){
   if(e.key==='Escape')pane('edit')
   if(!e.ctrlKey&&!e.metaKey)return
   if(e.key.toLowerCase()==='s'){e.preventDefault();pin();persist().then(ok=>{if(ok)flash('已保存当前版本')})}
-  if(e.key.toLowerCase()==='z'){e.preventDefault();history(!e.shiftKey)}
+  if(e.key.toLowerCase()==='z'){e.preventDefault();moveHistory(!e.shiftKey)}
  })
  window.onresize=()=>{fit(title);if(mode)fit(source)}
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&doc)persist()})
@@ -420,7 +423,27 @@ async function boot(){
  }catch{}
  const launch=globalThis.SONGMO_IMPORT
  if(launch){try{const key='sm-open-'+location.pathname;const previous=localStorage.getItem(key);if(previous)d=await storeDB('get',previous);if(!previous||!d){d=parseProject(launch);localStorage.setItem(key,d.id)}}catch(e){d=parseProject(launch)}}
+ // Only switch an untouched old example once. Keep its record and every user draft.
+ const marker='songmo-example-retreat-v1'
+ if(!launch){
+  const url=new URL(location.href)
+  const requested=url.searchParams.get('sample')==='biheiguan'
+  let id
+  try{id=localStorage.getItem(marker)}catch{}
+  if(requested||(!id&&pristinePreviousExample(d))){
+   let existing
+   if(id)try{existing=await storeDB('get',id)}catch{}
+   d=matchesExample(existing,starter,'关中栖心')?existing:seed()
+   if(requested){
+    url.searchParams.delete('sample')
+    try{window.history.replaceState(null,'',url.href)}catch{}
+   }
+  }
+ }
  await openDoc(d||seed())
+ if(!launch&&matchesExample(doc,starter,'关中栖心')){
+  try{localStorage.setItem(marker,doc.id)}catch{}
+ }
 }
 boot()
 
