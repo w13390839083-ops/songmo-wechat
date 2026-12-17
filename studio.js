@@ -424,7 +424,7 @@ async function boot(){
  const launch=globalThis.SONGMO_IMPORT
  if(launch){try{const key='sm-open-'+location.pathname;const previous=localStorage.getItem(key);if(previous)d=await storeDB('get',previous);if(!previous||!d){d=parseProject(launch);localStorage.setItem(key,d.id)}}catch(e){d=parseProject(launch)}}
  // Only switch an untouched old example once. Keep its record and every user draft.
- const marker='songmo-example-retreat-v1'
+ const marker='songmo-example-retreat-v2'
  if(!launch){
   const url=new URL(location.href)
   const requested=url.searchParams.get('sample')==='biheiguan'
