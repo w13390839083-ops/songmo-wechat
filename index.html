@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="松墨，支持 Hermes 的开源公众号成稿台。写作、校对、手机预览与微信排版，保存在本机。">
+<title>松墨 · 公众号成稿台</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+ <div class="logo"><img alt="" src="mark.svg"><b>松墨</b><span>公众号成稿台</span></div>
+ <nav><button data-do="write" class="current"><i data-icon="pen"></i>工作台</button><button data-do="library"><i data-icon="books"></i>稿件库</button><button data-do="cover"><i data-icon="photo"></i>封面设计</button></nav>
+ <div class="right"><button data-do="hermes" title="Hermes 接入" class="hermes"><i data-icon="hermes"></i>Hermes 接入</button><a title="GitHub 开源仓库" aria-label="GitHub 开源仓库" href="https://github.com/w13390839083-ops/songmo-wechat" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i></a><button class="icon" data-do="help" aria-label="使用说明" title="使用说明"><i data-icon="help"></i></button></div>
+</header>
+<div class="bar">
+ <button class="frame" data-do="new"><i data-icon="plus"></i>新建<span>稿件</span></button>
+ <button data-do="import" title="导入 Markdown、纯文本或松墨工程"><i data-icon="import"></i>导入</button>
+ <span class="sepa"></span>
+ <small id="saved" role="status"></small>
+ <div class="right">
+ <button data-do="versions" class="hideSmall"><i data-icon="history"></i>历史版本</button>
+ <button data-do="export" class="frame"><i data-icon="download"></i>导出<i data-icon="down"></i></button>
+ <button class="green" data-do="copy"><i data-icon="copy"></i>复制到公众号</button>
+ </div>
+</div>
+<div class="switchpane"><button data-pane="edit" class="sel">编辑</button><button data-pane="view">预览</button><button data-pane="design">排版与校对</button></div>
+<main data-active="edit">
+ <section class="editor pane">
+  <div class="tools">
+   <button data-do="undo" title="撤销" aria-label="撤销"><i data-icon="undo"></i></button>
+   <button data-do="redo" title="重做" aria-label="重做"><i data-icon="redo"></i></button>
+   <span class="sepa"></span>
+   <button data-do="block" id="block" title="段落样式"><span>正文</span><i data-icon="down"></i></button>
+   <button data-do="bold" title="加粗" aria-label="加粗"><strong>B</strong></button>
+   <button data-do="quote" title="引用" aria-label="引用"><i data-icon="quote"></i></button>
+   <button data-do="list" title="列表" aria-label="列表"><i data-icon="list"></i></button>
+   <span class="sepa"></span>
+   <button data-do="url" title="链接" aria-label="链接"><i data-icon="link"></i></button>
+   <button data-do="insert" title="插入图片" aria-label="插入图片"><i data-icon="photo"></i></button>
+   <button data-do="divider" title="分隔线" aria-label="分隔线"><i data-icon="hr"></i></button>
+   <div class="right"><button data-do="mode" title="切换 Markdown 源码" aria-label="切换 Markdown 源码"><i data-icon="code"></i></button><button data-do="focus" title="专注写作" aria-label="专注写作"><i data-icon="expand"></i></button></div>
+  </div>
+  <div class="scroll" id="paper">
+   <textarea id="title" aria-label="标题" placeholder="写下文章标题" rows="1"></textarea>
+   <div class="byline"><i data-icon="user"></i><input id="author" aria-label="署名" placeholder="添加署名" maxlength="32"><span id="date"></span></div>
+   <div id="rich" contenteditable="true" role="textbox" aria-label="文章正文" aria-multiline="true" spellcheck="false" data-placeholder="从这里开始写作，或粘贴一篇文章…"></div>
+   <textarea id="source" aria-label="Markdown 正文" placeholder="在这里输入 Markdown…" hidden></textarea>
+  </div>
+  <footer><span id="stat"></span><button data-do="rewrite" class="subtle"><i data-icon="feather"></i>分段改稿</button></footer>
+ </section>
+ <section class="reader pane">
+  <div class="readerbar"><div><i data-icon="phone"></i>实时预览</div><div class="right modes"><button data-do="mobile" class="chosen" title="手机" aria-label="手机"><i data-icon="phone"></i></button><button data-do="desktop" title="宽屏" aria-label="宽屏"><i data-icon="desktop"></i></button><button data-do="night" title="深色预览" aria-label="深色预览"><i data-icon="moon"></i></button></div></div>
+  <div class="desk">
+   <div class="phone" id="phone">
+    <div class="system"><b>9:41</b><span><i data-icon="signal"></i><i data-icon="wifi"></i><i data-icon="battery"></i></span></div>
+    <div class="wechatbar"><i data-icon="back"></i><i data-icon="dots"></i></div>
+    <div class="scroll" id="reading"><div id="result"></div></div>
+   </div>
+  </div>
+ </section>
+ <aside class="pane">
+  <div class="paneltabs"><button data-do="style" class="on"><i data-icon="palette"></i>排版</button><button data-do="audit"><i data-icon="check"></i>校对<span id="number"></span></button></div>
+  <div class="scroll" id="inspector">
+   <div id="styles">
+    <h3>文章主题</h3><div class="themes" id="themes"></div>
+    <h3>正文设置<button data-do="reset" class="link" title="重置正文设置"><i data-icon="reset"></i>重置</button></h3>
+    <div class="select"><select id="font" aria-label="正文字体"><option value="0">宋体 · 典雅</option><option value="1">黑体 · 清晰</option><option value="2">楷体 · 手记</option></select><i data-icon="down"></i></div>
+    <div class="sliders" id="sliders"></div>
+    <div class="align">对齐<div class="right modes" id="align"></div></div>
+    <label class="indent">首行缩进<input id="indent" type="checkbox" role="switch"></label>
+    <div class="endform"><button data-do="clean" class="light"><i data-icon="tidy"></i>整理中文标点</button></div>
+    <div class="helpText"><i data-icon="lock"></i>稿件仅保存在此浏览器</div>
+   </div>
+   <div id="checks" hidden></div>
+  </div>
+ </aside>
+</main>
+<input hidden type="file" id="file" accept=".md,.txt,.markdown,.json">
+<input hidden type="file" id="image" accept="image/jpeg,image/png,image/webp">
+<dialog id="modal"><div class="heading"><h2 id="dialogTitle"></h2><button data-do="close" class="icon" aria-label="关闭"><i data-icon="close"></i></button></div><div id="inside"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="core.js"></script><script src="ui.js"></script><script src="studio.js"></script>
+</body>
+</html>
